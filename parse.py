@@ -145,7 +145,12 @@ def parse(html: str) -> PFDValue:
     """
     text = prompt_with_fallback(prompt, _PFDValueInternal)
     internal = _PFDValueInternal.model_validate_json(text)
-    lineitems = [(item.name, item.amount) for item in internal.lineitems]
+    # The LLM sometimes returns the table's "Total" row as a lineitem.
+    lineitems = [
+        (item.name, item.amount)
+        for item in internal.lineitems
+        if item.name.strip().lower() != "total"
+    ]
     return PFDValue(
         date=internal.date,
         total_amount_listed=internal.total_amount,

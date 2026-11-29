@@ -1,7 +1,7 @@
 {
   "date": "2026-11-26",
   "total_amount_listed": 88086400000,
-  "total_amount_from_lineitems": 176172800000,
+  "total_amount_from_lineitems": 88086400000,
   "lineitems": [
     [
       "Public Equities/Stocks",
@@ -34,10 +34,6 @@
     [
       "Cash",
       1163400000
-    ],
-    [
-      "Total",
-      88086400000
     ]
   ]
 }
