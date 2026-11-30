@@ -3,7 +3,7 @@
 # dependencies = [
 #     "fire==0.7.1",
 #     "llm==0.35",
-#     "llm-gemini==0.34",
+#     "llm-gemini==0.38.1",
 #     "pydantic==2.13.5",
 # ]
 # ///
@@ -117,11 +117,13 @@ def validate(val: PFDValue, html: str, scraped_at: datetime.datetime) -> None:
 # Tried in order. Gemini models return "This model is currently experiencing
 # high demand" errors during demand spikes, and each model has its own
 # capacity, so a busy model is skipped in favor of the next one.
+# gemini-flash-latest and the newest pinned Flash are likely the same model,
+# so gemini-4-hydrogen is there as a fallback with separate capacity.
 MODEL_IDS = [
     "gemini-flash-latest",
-    "gemini-2.5-flash",
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
     "gemini-flash-lite-latest",
-    "gemini-3.1-pro-preview",
 ]
 
 

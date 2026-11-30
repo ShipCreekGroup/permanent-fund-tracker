@@ -2,6 +2,15 @@ name: Scrape latest data
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Scrape even if today was already scraped
+        type: boolean
+        default: false
+      dry_run:
+        description: Scrape and print the result, but don't commit anything
+        type: boolean
+        default: false
   schedule:
     # Hourly; scrape.sh skips if today was already scraped, so this retries
     # failed scrapes (eg the LLM being overloaded) until one succeeds.
@@ -21,10 +30,16 @@ jobs:
     - name: Fetch latest data
       env:
         LLM_GEMINI_KEY: ${{ secrets.LLM_GEMINI_KEY }}
-      run: LLM_GEMINI_KEY=$LLM_GEMINI_KEY ./scrape.sh
+        FORCE: ${{ inputs.force }}
+        DRY_RUN: ${{ inputs.dry_run }}
+      run: |-
+        args=()
+        if [ "$FORCE" = true ]; then args+=(--force); fi
+        if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+        LLM_GEMINI_KEY=$LLM_GEMINI_KEY ./scrape.sh "${args[@]}"
     - name: Commit and push if it changed
       # Also commit when scrape.sh saved data but failed its category check.
-      if: always()
+      if: ${{ always() && !inputs.dry_run }}
       run: |-
         git config user.name "Automated"
         git config user.email "actions@users.noreply.github.com"

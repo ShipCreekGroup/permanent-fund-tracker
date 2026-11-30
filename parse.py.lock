@@ -6,7 +6,7 @@ requires-python = "==3.14.*"
 requirements = [
     { name = "fire", specifier = "==0.7.1" },
     { name = "llm", specifier = "==0.35" },
-    { name = "llm-gemini", specifier = "==0.34" },
+    { name = "llm-gemini", specifier = "==0.38.1" },
     { name = "pydantic", specifier = "==2.13.5" },
 ]
 
@@ -263,16 +263,16 @@ wheels = [
 
 [[package]]
 name = "llm-gemini"
-version = "0.34"
+version = "0.38.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "ijson" },
     { name = "llm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c3/9f/1ec5a501e8301c92aa735b573c68725d09ad4da8579934c08e9da232b139/llm_gemini-0.34.tar.gz", hash = "sha256:fcc61136044f95f55d59e6156957f0c927e7f59d5522ba91c66b6460ff19a6a2", size = 27605, upload-time = "2026-09-02T16:40:47.894Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5f/bc/6deee09304dfa5236781cb213152b920fd5ebbca8b09c66b50f330d4626c/llm_gemini-0.38.1.tar.gz", hash = "sha256:eed1f72bf0b78d2af5e15a3c3d4fc54aff2f947a564aeb9096c116387aef99b6", size = 28493, upload-time = "2026-11-20T03:03:07.349Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/7e/396da5bce8de35f8f0c78b618544c24a907777a3319d59074b70a120831b/llm_gemini-0.34-py3-none-any.whl", hash = "sha256:802ca936f5aba2a0d621a4ae17dc6df894ba95c0aaddc4a121417bedf390e0bf", size = 19490, upload-time = "2026-09-02T16:40:46.63Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/2c/8b554b5edf6316b749f0ea0b633703dc1c750739e2a1b07432af912153a1/llm_gemini-0.38.1-py3-none-any.whl", hash = "sha256:33d71be85772cd415650bcf65c7d06867f459f99243adc9e4b608d67ce93ba35", size = 20138, upload-time = "2026-11-20T03:03:06.181Z" },
 ]
 
 [[package]]
