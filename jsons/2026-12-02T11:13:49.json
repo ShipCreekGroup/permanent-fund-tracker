@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "total_amount_listed": 88745700000,
+  "total_amount_from_lineitems": 88745700000,
+  "lineitems": [
+    [
+      "Public Equities/Stocks",
+      30894300000
+    ],
+    [
+      "Fixed Income/Bonds",
+      18649100000
+    ],
+    [
+      "Private Equity",
+      14554100000
+    ],
+    [
+      "Real Estate",
+      8070100000
+    ],
+    [
+      "Private Income and Infrastructure",
+      7179600000
+    ],
+    [
+      "Absolute Return",
+      7330700000
+    ],
+    [
+      "Tactical Opportunities",
+      906900000
+    ],
+    [
+      "Cash",
+      1160900000
+    ]
+  ]
+}
